@@ -1,0 +1,13 @@
+Usage: miniorg config [options] [command]
+
+Inspect and edit global MiniOrg config keys
+
+Options:
+  -h, --help                   display help for command
+
+Commands:
+  list [options]               List all stored global config keys and their
+                               values
+  get [options] <key>          Get one global config key value
+  set [options] <key> <value>  Set one supported global config key
+  unset [options] <key>        Unset one supported global config key

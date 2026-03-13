@@ -1,0 +1,42 @@
+{
+  "objective": "Build a local webhook relay service that validates signatures and forwards accepted events.",
+  "scope": [
+    "Receive inbound webhook payloads on a local HTTP endpoint",
+    "Validate request signatures before forwarding",
+    "Forward accepted payloads to a configured destination with retry logic",
+    "Provide deterministic tests for accepted and rejected flows"
+  ],
+  "stories": [
+    {
+      "id": "US-1",
+      "title": "Accept and validate inbound webhook events",
+      "acceptanceCriteria": [
+        "POST `/webhook` with a valid signature returns HTTP 202 and includes an event ID in the response body.",
+        "POST `/webhook` with an invalid signature returns HTTP 401 and does not enqueue forwarding."
+      ]
+    },
+    {
+      "id": "US-2",
+      "title": "Forward accepted events to destination",
+      "acceptanceCriteria": [
+        "Accepted events create one outbound HTTP request to the configured destination and return success logs.",
+        "Forwarded payloads include the original event body and preserved event ID metadata."
+      ]
+    },
+    {
+      "id": "US-3",
+      "title": "Retry failed forwarding attempts",
+      "acceptanceCriteria": [
+        "When destination responds with HTTP 5xx, relay retries forwarding up to 3 times before marking failure.",
+        "Retry attempts are logged with attempt number and final status."
+      ]
+    }
+  ],
+  "risks": [
+    "Signature handling mismatches can reject valid traffic or accept invalid requests."
+  ],
+  "constraints": [
+    "Execution must remain local-first with deterministic tests.",
+    "Forwarding behavior must include explicit retry and error handling."
+  ]
+}

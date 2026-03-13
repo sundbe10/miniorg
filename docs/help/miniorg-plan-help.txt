@@ -1,0 +1,14 @@
+Usage: miniorg plan|prd [options] [idea...]
+
+Generate a structured PM plan JSON from a short idea prompt
+
+Arguments:
+  idea             Short description of what to build
+
+Options:
+  --output <path>  Path to write plan JSON output (default:
+                   .miniorg/plans/<task>-<timestamp>.json)
+  --overwrite      Overwrite output file if it already exists (default: false)
+  --no-questions   Disable interactive follow-up questions during plan discovery
+  --verbose        Enable verbose logging (default: false)
+  -h, --help       display help for command

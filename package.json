@@ -1,0 +1,37 @@
+{
+  "name": "miniorg",
+  "version": "0.1.0",
+  "description": "MiniOrg multi-agent ship pipeline CLI",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "miniorg": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json",
+    "demo:todo": "sh -c 'PLAN_PATH=\".miniorg/plans/todo-cli-demo-$(date +%Y%m%d_%H%M%S).json\"; tsx src/cli.ts plan \"Build a simple local todo CLI with add/list/complete commands\" --output \"$PLAN_PATH\" && tsx src/cli.ts ship \"$PLAN_PATH\" --no-git'"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "devDependencies": {
+    "@types/node": "^25.3.3",
+    "@typescript-eslint/eslint-plugin": "^8.56.1",
+    "@typescript-eslint/parser": "^8.56.1",
+    "eslint": "^10.0.2",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "zod": "^4.3.6"
+  }
+}

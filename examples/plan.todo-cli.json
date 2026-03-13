@@ -1,0 +1,41 @@
+{
+  "objective": "Build a local todo CLI with add/list/complete commands and deterministic test coverage.",
+  "scope": [
+    "Implement `todo add`, `todo list`, and `todo complete` commands",
+    "Persist todos in a local JSON file under project workspace",
+    "Cover all command paths with automated tests"
+  ],
+  "stories": [
+    {
+      "id": "US-1",
+      "title": "Add todo items from the CLI",
+      "acceptanceCriteria": [
+        "Running `todo add \"Buy milk\"` exits with code 0 and writes one new item to `data/todos.json`.",
+        "Added items include `id`, `title`, and `completed=false` fields in JSON output."
+      ]
+    },
+    {
+      "id": "US-2",
+      "title": "List todos from local storage",
+      "acceptanceCriteria": [
+        "Running `todo list` exits with code 0 and prints each todo with its completion status.",
+        "When storage is empty, `todo list` prints a deterministic empty-state message and exits with code 0."
+      ]
+    },
+    {
+      "id": "US-3",
+      "title": "Complete existing todos",
+      "acceptanceCriteria": [
+        "Running `todo complete <id>` exits with code 0 and updates the matching item to `completed=true` in `data/todos.json`.",
+        "Running `todo complete <missing-id>` exits with non-zero code and prints a not-found error."
+      ]
+    }
+  ],
+  "risks": [
+    "Command argument parsing can regress and silently write malformed storage records."
+  ],
+  "constraints": [
+    "Execution must remain local-only with no external services.",
+    "Lint, typecheck, and test commands must pass in the generated workspace."
+  ]
+}

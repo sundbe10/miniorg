@@ -1,0 +1,7 @@
+Usage: miniorg doctor [options]
+
+Validate Claude CLI availability and config health
+
+Options:
+  --config-path <path>  Use a custom global config path (advanced/testing)
+  -h, --help            display help for command

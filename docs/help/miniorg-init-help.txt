@@ -1,0 +1,7 @@
+Usage: miniorg init [options]
+
+Create global MiniOrg configuration file if it does not exist
+
+Options:
+  --config-path <path>  Use a custom global config path (advanced/testing)
+  -h, --help            display help for command

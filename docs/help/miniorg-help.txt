@@ -1,0 +1,23 @@
+Usage: miniorg [options] [command]
+
+MiniOrg software company simulator CLI
+
+Options:
+  -h, --help                    display help for command
+
+Commands:
+  plan|prd [options] [idea...]  Generate a structured PM plan JSON from a short
+                                idea prompt
+  init [options]                Create global MiniOrg configuration file if it
+                                does not exist
+  config                        Inspect and edit global MiniOrg config keys
+  run [options] [ticketFile]    Execute tickets through the agentic
+                                BUILD/VALIDATE workflow
+  resume [options] [batchId]    Resume a batch from the latest or specified
+                                checkpoint
+  status [batchId]              Show current batch progress from the latest
+                                checkpoint
+  report [options] [batchId]    Display the batch execution report
+  doctor [options]              Validate Claude CLI availability and config
+                                health
+  help [command]                display help for command
